@@ -17,6 +17,39 @@ abstract class Belligerent extends Template
     /** @var Relation[] */
     private array $relations;
 
+    public function getPoliticalLeader()
+    {
+        return $this->politicalLeader;
+    }
+
+    public function setPoliticalLeader(Leader $politicalLeader)
+    {
+        $this->politicalLeader = $politicalLeader;
+    }
+
+    public function getMilitaryLeaders()
+    {
+        return $this->militaryLeaders;
+    }
+
+    public function addMilitaryLeader(Leader $militaryLeader)
+    {
+        array_push($this->militaryLeaders, $militaryLeader);
+    }
+
+    public function removeMilitaryLeader(Leader $militaryLeader)
+    {
+        $id = $militaryLeader->getId();
+        array_filter($this->militaryLeaders, function (Leader $leader) use ($id) {
+            return $leader->getId() !== $id;
+        });
+    }
+
+    public function getRelations()
+    {
+        return $this->relations;
+    }
+
     protected function __construct(Leader $politicalLeader, array $militaryLeaders, array $relations)
     {
         $this->politicalLeader = $politicalLeader;
