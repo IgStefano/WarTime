@@ -6,12 +6,10 @@ namespace App\Domain\Entities;
 
 use App\Domain\Entities\Leader;
 use Error;
+use Template;
 
-abstract class Belligerent
+abstract class Belligerent extends Template
 {
-    private string $name;
-    private string $description;
-
     private Leader $politicalLeader;
     /** @var Leader[] */
     private array $militaryLeaders;
@@ -19,10 +17,8 @@ abstract class Belligerent
     /** @var Relation[] */
     private array $relations;
 
-    protected function __construct(string $name, string $description, Leader $politicalLeader, array $militaryLeaders, array $relations)
+    protected function __construct(Leader $politicalLeader, array $militaryLeaders, array $relations)
     {
-        $this->name = $name;
-        $this->description = $description;
         $this->politicalLeader = $politicalLeader;
         $this->militaryLeaders = $militaryLeaders;
         $this->relations = $relations;

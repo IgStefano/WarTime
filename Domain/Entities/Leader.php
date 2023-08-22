@@ -6,12 +6,16 @@ namespace App\Domain\Entities;
 
 use App\Domain\Entities\Belligerent as Belligerent;
 use DateTimeInterface;
+use Template;
 
-abstract class Leader
+abstract class Leader extends Template
 {
-    private string $name;
     private DateTimeInterface $dateOfBirth;
-    private string $description;
-
     private Belligerent $belligerent;
+
+    public function __construct(DateTimeInterface $dateOfBirth = null, Belligerent $belligerent)
+    {
+        $this->dateOfBirth = $dateOfBirth;
+        $this->belligerent = $belligerent;
+    }
 }
