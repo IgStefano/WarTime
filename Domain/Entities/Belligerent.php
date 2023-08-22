@@ -18,6 +18,15 @@ abstract class Belligerent
 
     /** @var Relation[] */
     private array $relations;
+
+    protected function __construct(string $name, string $description, Leader $politicalLeader, array $militaryLeaders, array $relations)
+    {
+        $this->name = $name;
+        $this->description = $description;
+        $this->politicalLeader = $politicalLeader;
+        $this->militaryLeaders = $militaryLeaders;
+        $this->relations = $relations;
+    }
 }
 
 class Relation
