@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Domain\Entities;
 
-use App\Domain\Entities\Belligerent as Belligerent;
-use DateTime;
+use App\Domain\Entities\Belligerent;
+use DateTimeInterface;
 
 abstract class Event
 {
     private string $name;
     private string $description;
-    private DateTime $startDate;
-    private DateTime $endDate;
+    private DateTimeInterface $startDate;
+    private DateTimeInterface $endDate;
 
     private Belligerent $belligerent;
 }
