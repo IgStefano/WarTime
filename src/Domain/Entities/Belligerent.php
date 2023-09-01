@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Domain\Entities;
 
 use App\Domain\Entities\Leader;
-use HasId;
-use HasName;
-use HasDescription;
+use App\Domain\Entities\Traits\HasDescription;
+use App\Domain\Entities\Traits\HasId;
+use App\Domain\Entities\Traits\HasName;
 
 abstract class Belligerent
 {
@@ -54,13 +54,13 @@ abstract class Belligerent
         return $this->relations;
     }
 
-    protected function __construct(Leader $politicalLeader, array $militaryLeaders, array $relations, int $id, string $name, string $description)
+    public function __construct(array $militaryLeaders, array $relations, int $id, string $name, string $description, ?Leader $politicalLeader = null)
     {
         $this->setId($id);
         $this->setName($name);
         $this->setDescription($description);
-        $this->politicalLeader = $politicalLeader;
         $this->militaryLeaders = $militaryLeaders;
         $this->relations = $relations;
+        $politicalLeader && $this->politicalLeader = $politicalLeader;
     }
 }
