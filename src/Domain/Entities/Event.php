@@ -17,11 +17,11 @@ abstract class Event
     use HasDescription;
 
     private DateTimeInterface $startDate;
-    private DateTimeInterface $endDate;
+    private DateTimeInterface | null $endDate;
 
     private Belligerent $belligerent;
 
-    public function __construct(DateTimeInterface $startDate, DateTimeInterface $endDate = null, Belligerent $belligerent, int $id, string $name, string $description)
+    public function __construct(DateTimeInterface $startDate, Belligerent $belligerent, int $id, string $name, string $description, DateTimeInterface $endDate = null)
     {
         $this->setId($id);
         $this->setName($name);
