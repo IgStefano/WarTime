@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Domain\Entities;
 
-use App\Domain\Entities\Belligerent as Belligerent;
+use App\Domain\Entities\Belligerent;
 use DateTimeInterface;
-use HasId;
-use HasName;
-use HasDescription;
+use App\Domain\Entities\Traits\HasDescription;
+use App\Domain\Entities\Traits\HasId;
+use App\Domain\Entities\Traits\HasName;
+use DateTime;
 
 abstract class Leader
 {
@@ -19,7 +20,7 @@ abstract class Leader
     private DateTimeInterface $dateOfBirth;
     private Belligerent $belligerent;
 
-    public function __construct(DateTimeInterface $dateOfBirth = null, Belligerent $belligerent, int $id, string $name, string $description)
+    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, DateTimeInterface $dateOfBirth = new DateTime())
     {
         $this->setId($id);
         $this->setName($name);

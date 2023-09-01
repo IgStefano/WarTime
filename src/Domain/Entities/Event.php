@@ -6,9 +6,9 @@ namespace App\Domain\Entities;
 
 use App\Domain\Entities\Belligerent;
 use DateTimeInterface;
-use HasId;
-use HasName;
-use HasDescription;
+use App\Domain\Entities\Traits\HasDescription;
+use App\Domain\Entities\Traits\HasId;
+use App\Domain\Entities\Traits\HasName;
 
 abstract class Event
 {
