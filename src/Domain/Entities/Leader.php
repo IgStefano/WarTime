@@ -9,7 +9,6 @@ use DateTimeInterface;
 use App\Domain\Entities\Traits\HasDescription;
 use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
-use DateTime;
 
 abstract class Leader
 {
@@ -17,10 +16,10 @@ abstract class Leader
     use HasName;
     use HasDescription;
 
-    private DateTimeInterface $dateOfBirth;
+    private DateTimeInterface | null $dateOfBirth;
     private Belligerent $belligerent;
 
-    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, DateTimeInterface $dateOfBirth = new DateTime())
+    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, DateTimeInterface $dateOfBirth = null)
     {
         $this->setId($id);
         $this->setName($name);
