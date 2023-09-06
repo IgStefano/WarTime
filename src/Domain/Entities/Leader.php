@@ -53,6 +53,11 @@ abstract class Leader implements LeaderInterface
         return $this->getDateOfDeath();
     }
 
+    public function getBelligerent(): Belligerent
+    {
+        return $this->belligerent;
+    }
+
     public function __construct(Belligerent $belligerent, int $id, string $name, string $description, string $status, DateTimeInterface $dateOfBirth = null, DateTimeInterface $dateOfDeath = null)
     {
         $this->setId($id);

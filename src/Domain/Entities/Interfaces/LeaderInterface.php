@@ -10,7 +10,6 @@ use DateTimeInterface;
 interface LeaderInterface extends TemplateInterface
 {
     public function getBelligerent(): Belligerent;
-    public function setBelligerent(Belligerent $Belligerent): void;
 
     public function getDateOfBirth(): DateTimeInterface | null;
     public function getDateOfDeath(): DateTimeInterface | null;
