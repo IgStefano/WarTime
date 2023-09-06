@@ -5,27 +5,63 @@ declare(strict_types=1);
 namespace App\Domain\Entities;
 
 use App\Domain\Entities\Belligerent;
+use App\Domain\Entities\Interfaces\LeaderInterface;
 use DateTimeInterface;
 use App\Domain\Entities\Traits\HasDescription;
 use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
+use Error;
 
-abstract class Leader
+abstract class Leader implements LeaderInterface
 {
     use HasId;
     use HasName;
     use HasDescription;
 
     private DateTimeInterface | null $dateOfBirth;
+    private DateTimeInterface | null $dateOfDeath;
+
+    private string $status = 'inactive';
     private Belligerent $belligerent;
 
-    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, DateTimeInterface $dateOfBirth = null)
+    private function validateStatus(string $status)
+    {
+        return match ($status) {
+            'inactive' => true,
+            'active' => true,
+            default => throw new Error("Invalid status used. Relation status must be either 'inactive' or 'active', " . $status . "received.")
+        };
+    }
+
+    public function setStatus(string $status): void
+    {
+        $this->validateStatus($status) && $this->status = $status;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getDateOfBirth(): DateTimeInterface
+    {
+        return $this->getDateOfBirth();
+    }
+
+    public function getDateOfDeath(): DateTimeInterface
+    {
+        return $this->getDateOfDeath();
+    }
+
+    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, string $status, DateTimeInterface $dateOfBirth = null, DateTimeInterface $dateOfDeath = null)
     {
         $this->setId($id);
         $this->setName($name);
         $this->setDescription($description);
 
+        $this->validateStatus($status) && $this->status = $status;
         $this->dateOfBirth = $dateOfBirth;
+        $this->dateOfDeath = $dateOfDeath;
         $this->belligerent = $belligerent;
     }
 }
