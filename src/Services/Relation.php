@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+namespace App\Domain\Entities\Services;
+
 use App\Domain\Entities\Belligerent;
+use Error;
 
 class Relation
 
@@ -25,6 +28,11 @@ class Relation
     {
         $this->belligerent = $belligerent;
         $this->validateStatus($status) && $this->status = $status;
+    }
+
+    public function getRelation(): array
+    {
+        return array($this->belligerent->getName() => $this->status);
     }
 
     public function setRelation(string $status)
