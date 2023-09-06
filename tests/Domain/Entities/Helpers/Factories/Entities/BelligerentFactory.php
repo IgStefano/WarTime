@@ -10,6 +10,7 @@ class BelligerentFactory extends Belligerent
 {
     public function __construct()
     {
+        $this->politicalLeader = null;
         $this->militaryLeaders = [];
         $this->relations = [];
         $this->id = 1;

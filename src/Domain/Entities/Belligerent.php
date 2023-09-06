@@ -9,6 +9,7 @@ use App\Domain\Entities\Leader;
 use App\Domain\Entities\Traits\HasDescription;
 use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
+use Exception;
 
 abstract class Belligerent implements BelligerentInterface
 {
@@ -16,7 +17,7 @@ abstract class Belligerent implements BelligerentInterface
     use HasName;
     use HasDescription;
 
-    protected Leader $politicalLeader;
+    protected Leader | null $politicalLeader;
     /** @var Leader[] */
     protected array $militaryLeaders;
 
@@ -25,6 +26,9 @@ abstract class Belligerent implements BelligerentInterface
 
     public function getPoliticalLeader(): Leader
     {
+        if (!$this->politicalLeader) {
+            throw new Exception("A political leader needs to be set before this function is called");
+        }
         return $this->politicalLeader;
     }
 
