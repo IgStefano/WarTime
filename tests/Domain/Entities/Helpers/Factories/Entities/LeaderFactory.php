@@ -8,14 +8,12 @@ use App\Domain\Entities\Leader;
 
 class LeaderFactory extends Leader
 {
-    protected $mockBelligerent;
-    protected $id = 1;
-    protected $name = 'Leader test name';
-    protected $description = 'Leader test description';
-
     public function __construct()
     {
-        $this->mockBelligerent = new BelligerentFactory();
+        $this->belligerent = new BelligerentFactory();
+        $this->id = 1;
+        $this->name = 'Leader test name';
+        $this->description = 'Leader test description';
     }
 
     public function returnThis()

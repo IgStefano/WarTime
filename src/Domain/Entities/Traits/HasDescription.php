@@ -6,7 +6,7 @@ namespace App\Domain\Entities\Traits;
 
 trait HasDescription
 {
-    private string $description;
+    protected string $description;
 
     public function setDescription(string $description): void
     {

@@ -18,13 +18,13 @@ abstract class Leader implements LeaderInterface
     use HasName;
     use HasDescription;
 
-    private DateTimeInterface | null $dateOfBirth;
-    private DateTimeInterface | null $dateOfDeath;
+    protected DateTimeInterface | null $dateOfBirth;
+    protected DateTimeInterface | null $dateOfDeath;
 
-    private string $status = 'inactive';
-    private Belligerent $belligerent;
+    protected string $status = 'inactive';
+    protected Belligerent $belligerent;
 
-    private function validateStatus(string $status)
+    protected function validateStatus(string $status)
     {
         return match ($status) {
             'inactive' => true,

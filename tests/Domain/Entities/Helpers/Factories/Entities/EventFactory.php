@@ -9,16 +9,13 @@ use DateTime;
 
 class EventFactory extends Event
 {
-    protected $mockBelligerent;
-    protected $id = 1;
-    protected $name = 'Event test name';
-    protected $description = 'Event test description';
-    protected $startDate;
-    protected $endDate;
 
     public function __construct()
     {
-        $this->mockBelligerent = new BelligerentFactory();
+        $this->id = 1;
+        $this->name = 'Event test name';
+        $this->description = 'Event test description';
+        $this->belligerent = new BelligerentFactory();
         $this->startDate = new DateTime('1939-09-01');
         $this->endDate = new DateTime('1945-09-02');
     }

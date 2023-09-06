@@ -8,14 +8,13 @@ use App\Domain\Entities\Belligerent;
 
 class BelligerentFactory extends Belligerent
 {
-    protected $militaryLeaders = [];
-    protected $relations = [];
-    protected $id = 1;
-    protected $name = 'Belligerent test name';
-    protected $description = 'Belligerent test description';
-
     public function __construct()
     {
+        $this->militaryLeaders = [];
+        $this->relations = [];
+        $this->id = 1;
+        $this->name = 'Belligerent test name';
+        $this->description = 'Belligerent test description';
     }
 
     public function returnThis()

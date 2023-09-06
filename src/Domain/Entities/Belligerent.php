@@ -16,12 +16,12 @@ abstract class Belligerent implements BelligerentInterface
     use HasName;
     use HasDescription;
 
-    private Leader $politicalLeader;
+    protected Leader $politicalLeader;
     /** @var Leader[] */
-    private array $militaryLeaders;
+    protected array $militaryLeaders;
 
     /** @var Relation[] */
-    private array $relations;
+    protected array $relations;
 
     public function getPoliticalLeader(): Leader
     {

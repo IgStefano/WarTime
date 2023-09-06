@@ -6,7 +6,7 @@ namespace App\Domain\Entities\Traits;
 
 trait HasId
 {
-    private int $id;
+    protected int $id;
 
     public function setId(int $id): void
     {

@@ -17,10 +17,10 @@ abstract class Event implements EventInterface
     use HasName;
     use HasDescription;
 
-    private DateTimeInterface $startDate;
-    private DateTimeInterface | null $endDate;
+    protected DateTimeInterface $startDate;
+    protected DateTimeInterface | null $endDate;
 
-    private Belligerent $belligerent;
+    protected Belligerent $belligerent;
 
     public function getEventDates(): array
     {

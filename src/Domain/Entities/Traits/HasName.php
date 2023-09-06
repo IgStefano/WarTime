@@ -6,7 +6,7 @@ namespace App\Domain\Entities\Traits;
 
 trait HasName
 {
-    private string $name;
+    protected string $name;
 
     public function setName(string $name): void
     {
