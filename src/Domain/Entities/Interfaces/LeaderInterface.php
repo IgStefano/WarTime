@@ -7,7 +7,7 @@ namespace App\Domain\Entities\Interfaces;
 use App\Domain\Entities\Belligerent;
 use DateTimeInterface;
 
-interface LeaderInterface extends Template
+interface LeaderInterface extends TemplateInterface
 {
     public function getBelligerent(): Belligerent;
     public function setBelligerent(Belligerent $Belligerent): void;
