@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domain\Entities;
 
+use App\Domain\Entities\Interfaces\BelligerentInterface;
 use App\Domain\Entities\Leader;
 use App\Domain\Entities\Traits\HasDescription;
 use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
 
-abstract class Belligerent
+abstract class Belligerent implements BelligerentInterface
 {
     use HasId;
     use HasName;
