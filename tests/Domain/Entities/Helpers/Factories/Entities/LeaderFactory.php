@@ -14,6 +14,8 @@ class LeaderFactory extends Leader
         $this->id = 1;
         $this->name = 'Leader test name';
         $this->description = 'Leader test description';
+        $this->dateOfBirth = null;
+        $this->dateOfDeath = null;
     }
 
     public function returnThis()
