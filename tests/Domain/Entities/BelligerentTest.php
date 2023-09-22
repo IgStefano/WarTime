@@ -55,6 +55,6 @@ final class BelligerentTest extends TestCase
         $politicalLeader = new LeaderFactory();
 
         $this->mockBelligerent->setPoliticalLeader($politicalLeader);
-        $this->assertEquals($this->mockBelligerent->getPoliticalLeader(), $this->mockBelligerent->getPoliticalLeader());
+        $this->assertEquals("Leader test name", $this->mockBelligerent->getPoliticalLeader()->getName());
     }
 }
