@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 final class EventTest extends TestCase
 {
-    protected $mockEvent;
+    protected EventFactory $mockEvent;
 
     protected function setUp(): void
     {
@@ -18,5 +18,10 @@ final class EventTest extends TestCase
     public function testEventCreation(): void
     {
         $this->assertInstanceOf(Event::class, $this->mockEvent->returnThis());
+    }
+
+    public function testGetEventDates(): void
+    {
+        $this->assertIsArray($this->mockEvent->getEventDates());
     }
 }
