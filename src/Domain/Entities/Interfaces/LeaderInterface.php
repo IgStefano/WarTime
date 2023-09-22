@@ -14,6 +14,9 @@ interface LeaderInterface extends TemplateInterface
     public function getDateOfBirth(): DateTimeInterface | null;
     public function getDateOfDeath(): DateTimeInterface | null;
 
+    public function setDateOfBirth(DateTimeInterface $date): void;
+    public function setDateOfDeath(DateTimeInterface $date): void;
+
     public function setStatus(string $status): void;
     public function getStatus(): string;
 }

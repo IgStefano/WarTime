@@ -45,12 +45,30 @@ abstract class Leader implements LeaderInterface
 
     public function getDateOfBirth(): DateTimeInterface
     {
-        return $this->getDateOfBirth();
+        return $this->dateOfBirth;
     }
 
     public function getDateOfDeath(): DateTimeInterface
     {
-        return $this->getDateOfDeath();
+        return $this->dateOfDeath;
+    }
+
+    public function setDateOfBirth(DateTimeInterface $date): void
+    {
+        if ($this->dateOfBirth === NULL) {
+            $this->dateOfBirth = $date;
+            return;
+        }
+        throw new Error("Cannot overwrite date of birth for the selected leader: " . $this->getName());
+    }
+
+    public function setDateOfDeath(DateTimeInterface $date): void
+    {
+        if ($this->dateOfDeath === null) {
+            $this->dateOfDeath = $date;
+            return;
+        }
+        throw new Error("Cannot overwrite date of death for the selected leader: " . $this->getName());
     }
 
     public function getBelligerent(): Belligerent
