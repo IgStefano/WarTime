@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Entities;
+namespace App\Domain\Models;
 
+use App\Domain\Entities\Belligerent;
+use App\Domain\Entities\Leader;
 use App\Domain\Models\Enums\PoliticalSystem;
 use App\Domain\Models\Interfaces\CountryInterface;
 use Exception;

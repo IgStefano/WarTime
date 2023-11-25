@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Domain\Models\Interfaces;
 
 use App\Domain\Entities\Belligerent;
-use App\Domain\Entities\Country;
 use App\Domain\Entities\Interfaces\EventInterface;
+use App\Domain\Models\Country;
 
 interface PoliticalEventInterface extends EventInterface
 {
