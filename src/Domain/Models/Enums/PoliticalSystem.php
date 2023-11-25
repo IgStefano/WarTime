@@ -26,7 +26,7 @@ enum PoliticalSystem: string
             'Democratic' => true,
             'Authoritarian' => true,
             'Monarchy' => true,
-            default => throw new Exception("Invalid political system used. Relation status must be either 'Democratic', 'Authoritarian', or 'Monarchy', " . $system . "received.")
+            default => throw new Exception("Invalid political system used. Political system must be either 'Democratic', 'Authoritarian', or 'Monarchy', " . $system . "received.")
         };
     }
 }
