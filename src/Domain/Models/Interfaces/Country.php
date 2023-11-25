@@ -9,5 +9,5 @@ use App\Domain\Entities\Leader;
 
 interface CountryInterface extends BelligerentInterface
 {
-    public function holdElections(Leader $politicalLeader): void;
+    public function holdElections(Leader $politicalLeader, string $politicalOffice): void;
 }

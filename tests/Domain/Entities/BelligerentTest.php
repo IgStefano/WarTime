@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Domain\Entities\Belligerent;
-use App\Tests\Domain\Entities\Helpers\Factories\Entities\BelligerentFactory;
-use App\Tests\Domain\Entities\Helpers\Factories\Entities\LeaderFactory;
+use App\Tests\Helpers\Factories\Entities\BelligerentFactory;
+use App\Tests\Helpers\Factories\Entities\LeaderFactory;
 use PHPUnit\Framework\TestCase;
 
 final class BelligerentTest extends TestCase
@@ -37,8 +37,8 @@ final class BelligerentTest extends TestCase
 
         $this->assertEquals([], $this->mockBelligerent->getMilitaryLeaders());
 
-        $this->mockBelligerent->addMilitaryLeader($militaryLeader);
-        $this->assertEquals([$militaryLeader->getId() => $militaryLeader], $this->mockBelligerent->getMilitaryLeaders());
+        $this->mockBelligerent->addMilitaryLeader($militaryLeader, 'General');
+        $this->assertEquals([$militaryLeader->getId() => ['General' => $militaryLeader]], $this->mockBelligerent->getMilitaryLeaders());
 
         $this->mockBelligerent->removeMilitaryLeader($militaryLeader);
         $this->assertEquals([], $this->mockBelligerent->getMilitaryLeaders());
@@ -48,13 +48,5 @@ final class BelligerentTest extends TestCase
     {
         $this->expectExceptionMessage("A political leader needs to be set before this function is called");
         $this->mockBelligerent->getPoliticalLeader();
-    }
-
-    public function testManagePoliticalLeader(): void
-    {
-        $politicalLeader = new LeaderFactory();
-
-        $this->mockBelligerent->setPoliticalLeader($politicalLeader);
-        $this->assertEquals("Leader test name", $this->mockBelligerent->getPoliticalLeader()->getName());
     }
 }

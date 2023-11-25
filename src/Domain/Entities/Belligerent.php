@@ -32,7 +32,7 @@ abstract class Belligerent implements BelligerentInterface
         return $this->politicalLeader;
     }
 
-    public function setPoliticalLeader(Leader $politicalLeader): void
+    protected function setPoliticalLeader(Leader $politicalLeader): void
     {
         $this->politicalLeader = $politicalLeader;
     }
@@ -43,14 +43,41 @@ abstract class Belligerent implements BelligerentInterface
         return $this->militaryLeaders;
     }
 
-    public function addMilitaryLeader(Leader $militaryLeader): void
+    public function addMilitaryLeader(Leader $militaryLeader, string $rank): void
     {
-        $this->militaryLeaders[$militaryLeader->getId()] = $militaryLeader;
+        if ($this->militaryLeaders[$militaryLeader->getId()]) {
+            throw new Exception("Selected military leader was already added.");
+        }
+
+        if (!$rank) {
+            throw new Exception("Rank cannot be empty.");
+        }
+
+        $this->militaryLeaders[$militaryLeader->getId()] = [$rank => $militaryLeader];
+        $militaryLeader->setRank($rank);
     }
 
     public function removeMilitaryLeader(Leader $militaryLeader): void
     {
         unset($this->militaryLeaders[$militaryLeader->getId()]);
+    }
+
+    public function changeMilitaryLeaderRank(Leader $militaryLeader, string $rank): void
+    {
+        if (!$militaryLeader->isMilitaryLeader()) {
+            throw new Exception("Selected leader is not a military leader.");
+        }
+
+        if (!$this->militaryLeaders[$militaryLeader->getId()]) {
+            throw new Exception("Selected military leader was not previously added.");
+        }
+
+        if (!$rank) {
+            throw new Exception("Rank cannot be empty.");
+        }
+
+        $this->militaryLeaders[$militaryLeader->getId()] = [$rank => $militaryLeader];
+        $militaryLeader->setRank($rank);
     }
 
     /** @return Relation[] */
