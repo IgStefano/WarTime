@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Domain\Entities\Helpers\Factories\Entities;
+namespace App\Tests\Helpers\Factories\Entities;
 
 use App\Domain\Entities\Belligerent;
 
