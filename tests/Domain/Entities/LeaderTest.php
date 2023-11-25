@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Domain\Entities\Leader;
-use App\Tests\Domain\Entities\Helpers\Factories\Entities\LeaderFactory;
+use App\Tests\Helpers\Factories\Entities\LeaderFactory;
 use PHPUnit\Framework\TestCase;
 
 final class LeaderTest extends TestCase

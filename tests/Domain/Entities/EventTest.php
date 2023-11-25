@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Domain\Entities\Event;
-use App\Tests\Domain\Entities\Helpers\Factories\Entities\EventFactory;
+use App\Tests\Helpers\Factories\Entities\EventFactory;
 use PHPUnit\Framework\TestCase;
 
 final class EventTest extends TestCase
