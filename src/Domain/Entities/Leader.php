@@ -10,13 +10,17 @@ use DateTimeInterface;
 use App\Domain\Entities\Traits\HasDescription;
 use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
+use App\Domain\Entities\Traits\IsMilitaryLeader;
+use App\Domain\Entities\Traits\IsPoliticalLeader;
 use Error;
 
-abstract class Leader implements LeaderInterface
+class Leader implements LeaderInterface
 {
     use HasId;
     use HasName;
     use HasDescription;
+    use IsMilitaryLeader;
+    use IsPoliticalLeader;
 
     protected DateTimeInterface | null $dateOfBirth;
     protected DateTimeInterface | null $dateOfDeath;
@@ -76,11 +80,14 @@ abstract class Leader implements LeaderInterface
         return $this->belligerent;
     }
 
-    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, string $status, DateTimeInterface $dateOfBirth = null, DateTimeInterface $dateOfDeath = null)
+    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, string $status, DateTimeInterface $dateOfBirth = null, DateTimeInterface $dateOfDeath = null, string $rank = '', string $politicalOffice = '')
     {
         $this->setId($id);
         $this->setName($name);
         $this->setDescription($description);
+
+        $this->setRank($rank);
+        $this->setPoliticalOffice($politicalOffice);
 
         $this->validateStatus($status) && $this->status = $status;
         $this->dateOfBirth = $dateOfBirth;
