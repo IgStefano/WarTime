@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Entities\Services;
 
 use App\Domain\Entities\Belligerent;
-use Error;
+use Exception;
 
 class Relation
 
@@ -20,7 +20,7 @@ class Relation
             'at_war' => true,
             'alliance' => true,
             'non_aggression' => true,
-            default => throw new Error("Invalid status used. Relation status must be either 'none', 'at_war', 'alliance' or 'non-aggression', " . $status . "received.")
+            default => throw new Exception("Invalid status used. Relation status must be either 'none', 'at_war', 'alliance' or 'non-aggression', " . $status . "received.")
         };
     }
 
