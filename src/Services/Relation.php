@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Entities\Services;
 
 use App\Domain\Entities\Belligerent;
+use App\Domain\Services\Validation;
 use Exception;
 
 class Relation
@@ -20,7 +21,7 @@ class Relation
             'at_war' => true,
             'alliance' => true,
             'non_aggression' => true,
-            default => throw new Exception("Invalid status used. Relation status must be either 'none', 'at_war', 'alliance' or 'non-aggression', " . $status . "received.")
+            default => (new Validation())->validationError(type: 'relation status', expectedChoices: ['none', 'at_war', 'alliance', 'non_aggression'], receivedChoice: $status)
         };
     }
 
