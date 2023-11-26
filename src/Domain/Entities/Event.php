@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Domain\Entities;
 
-use App\Domain\Entities\Belligerent;
 use App\Domain\Entities\Interfaces\EventInterface;
 use DateTimeInterface;
 use App\Domain\Entities\Traits\HasDescription;
@@ -20,7 +19,7 @@ abstract class Event implements EventInterface
     protected DateTimeInterface $startDate;
     protected DateTimeInterface | null $endDate;
 
-    protected Belligerent $belligerent;
+    protected int $belligerentId;
 
     public function getEventDates(): array
     {
@@ -30,7 +29,7 @@ abstract class Event implements EventInterface
         return $dates;
     }
 
-    public function __construct(DateTimeInterface $startDate, Belligerent $belligerent, int $id, string $name, string $description, DateTimeInterface $endDate = null)
+    public function __construct(DateTimeInterface $startDate, int $belligerentId, int $id, string $name, string $description, DateTimeInterface $endDate = null)
     {
         $this->setId($id);
         $this->setName($name);
@@ -38,6 +37,6 @@ abstract class Event implements EventInterface
 
         $this->startDate = $startDate;
         $this->endDate = $endDate;
-        $this->belligerent = $belligerent;
+        $this->belligerentId = $belligerentId;
     }
 }

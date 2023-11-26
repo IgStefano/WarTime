@@ -4,19 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\Helpers\Factories\Models;
 
-use App\Domain\Entities\Country;
+use App\Domain\Models\Country;
 
 class CountryFactory extends Country
 {
 
     public function __construct()
     {
-        $this->politicalLeader = null;
-        $this->militaryLeaders = [];
-        $this->relations = [];
-        $this->id = 1;
-        $this->name = 'Country test name';
-        $this->description = 'Country test description';
+        parent::__construct(politicalSystem: 'democratic', politicalLeader: null, militaryLeaders: [], relations: [], id: 1, name: 'Country test name', description: 'Country test description');
     }
 
     public function returnThis()

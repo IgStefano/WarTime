@@ -10,12 +10,7 @@ class LeaderFactory extends Leader
 {
     public function __construct()
     {
-        $this->belligerent = new BelligerentFactory();
-        $this->id = 1;
-        $this->name = 'Leader test name';
-        $this->description = 'Leader test description';
-        $this->dateOfBirth = null;
-        $this->dateOfDeath = null;
+        parent::__construct(belligerentId: (new BelligerentFactory())->getId(), id: 1, name: 'Leader test name', description: 'Leader test description', dateOfBirth: null, dateOfDeath: null, status: 'active');
     }
 
     public function returnThis()
