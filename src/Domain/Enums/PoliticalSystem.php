@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domain\Models\Enums;
 
 use App\Domain\Services\Validation;
-use Exception;
 
 enum PoliticalSystem: string
 {
@@ -25,14 +24,14 @@ enum PoliticalSystem: string
     {
         $options = [];
         foreach (PoliticalSystem::cases() as $system) {
-            $options[] = $system;
+            $options[] = $system->name;
         }
 
         return match ($system) {
             PoliticalSystem::Democratic => true,
             PoliticalSystem::Authoritarian => true,
             PoliticalSystem::Monarchy => true,
-            default => (new Validation())->validationError(type: 'political system', expectedChoices: $options, receivedChoice: $system)
+            default => Validation::getInstance()->validationError(type: 'political system', expectedChoices: $options, receivedChoice: $system)
         };
     }
 }

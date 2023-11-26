@@ -19,7 +19,7 @@ enum MilitaryEvents: string
     {
         $options = [];
         foreach (MilitaryEvents::cases() as $event) {
-            $options[] = $event;
+            $options[] = $event->name;
         }
 
         return match ($type) {
@@ -29,7 +29,7 @@ enum MilitaryEvents: string
             MilitaryEvents::Occupy => true,
             MilitaryEvents::Resistance => true,
             MilitaryEvents::Battle => true,
-            default => (new Validation())->validationError(type: 'military event', expectedChoices: $options, receivedChoice: $type)
+            default => Validation::getInstance()->validationError(type: 'military event', expectedChoices: $options, receivedChoice: $type)
         };
     }
 

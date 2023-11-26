@@ -21,7 +21,7 @@ class Relation
             'at_war' => true,
             'alliance' => true,
             'non_aggression' => true,
-            default => (new Validation())->validationError(type: 'relation status', expectedChoices: ['none', 'at_war', 'alliance', 'non_aggression'], receivedChoice: $status)
+            default => Validation::getInstance()->validationError(type: 'relation status', expectedChoices: ['none', 'at_war', 'alliance', 'non_aggression'], receivedChoice: $status)
         };
     }
 
