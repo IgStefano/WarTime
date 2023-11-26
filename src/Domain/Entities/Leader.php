@@ -12,6 +12,7 @@ use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
 use App\Domain\Entities\Traits\IsMilitaryLeader;
 use App\Domain\Entities\Traits\IsPoliticalLeader;
+use App\Domain\Services\Validation;
 use Error;
 
 class Leader implements LeaderInterface
@@ -26,14 +27,14 @@ class Leader implements LeaderInterface
     protected DateTimeInterface | null $dateOfDeath;
 
     protected string $status = 'inactive';
-    protected Belligerent $belligerent;
+    protected int $belligerentId;
 
     protected function validateStatus(string $status)
     {
         return match ($status) {
             'inactive' => true,
             'active' => true,
-            default => throw new Error("Invalid status used. Relation status must be either 'inactive' or 'active', " . $status . "received.")
+            default => Validation::getInstance()->validationError(type: 'status', expectedChoices: ['inactive', 'active'], receivedChoice: $status),
         };
     }
 
@@ -77,10 +78,11 @@ class Leader implements LeaderInterface
 
     public function getBelligerent(): Belligerent
     {
-        return $this->belligerent;
+        $belligerents = []; // simulando banco de dados
+        return $belligerents[$this->belligerentId];
     }
 
-    public function __construct(Belligerent $belligerent, int $id, string $name, string $description, string $status, DateTimeInterface $dateOfBirth = null, DateTimeInterface $dateOfDeath = null, string $rank = '', string $politicalOffice = '')
+    public function __construct(int $belligerentId, int $id, string $name, string $description, string $status, DateTimeInterface $dateOfBirth = null, DateTimeInterface $dateOfDeath = null, string $rank = '', string $politicalOffice = '')
     {
         $this->setId($id);
         $this->setName($name);
@@ -92,6 +94,6 @@ class Leader implements LeaderInterface
         $this->validateStatus($status) && $this->status = $status;
         $this->dateOfBirth = $dateOfBirth;
         $this->dateOfDeath = $dateOfDeath;
-        $this->belligerent = $belligerent;
+        $this->belligerentId = $belligerentId;
     }
 }
