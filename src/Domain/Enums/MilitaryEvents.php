@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Domain\Models\Enums;
+
+use App\Domain\Services\Validation;
+
+enum MilitaryEvents: string
+{
+    case DeclareWar = 'declare_war';
+    case Bombing = 'bombing';
+    case Annex = 'annex';
+    case Occupy = 'occupy';
+    case Resistance = 'resistance';
+    case Battle = 'battle';
+
+    public function validateMilitaryEvents(string $type, ?string $battleType = '')
+    {
+        $options = [];
+        foreach (MilitaryEvents::cases() as $event) {
+            $options[] = $event;
+        }
+
+        return match ($type) {
+            MilitaryEvents::DeclareWar => true,
+            MilitaryEvents::Bombing => true,
+            MilitaryEvents::Annex => true,
+            MilitaryEvents::Occupy => true,
+            MilitaryEvents::Resistance => true,
+            MilitaryEvents::Battle => true,
+            default => (new Validation())->validationError(type: 'military event', expectedChoices: $options, receivedChoice: $type)
+        };
+    }
+
+    private function declareWar()
+    {
+    }
+    private function bombing()
+    {
+    }
+    private function annex()
+    {
+    }
+    private function occupy()
+    {
+    }
+    private function resistance()
+    {
+    }
+    private function battle()
+    {
+    }
+}
