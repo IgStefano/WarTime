@@ -6,7 +6,6 @@ namespace App\Domain\Entities\Services;
 
 use App\Domain\Entities\Belligerent;
 use App\Domain\Services\Validation;
-use Exception;
 
 class Relation
 

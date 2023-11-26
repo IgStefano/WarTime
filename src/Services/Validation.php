@@ -28,7 +28,7 @@ class Validation
         $options = '';
         foreach ($expectedChoices as $index => $value) {
             if ($index === count($expectedChoices) - 1) {
-                $options .= ', or ' . $value;
+                $options .= ' or ' . $value;
             } else {
                 $options .= ($index === 0) ? $value : ', ' . $value;
             }

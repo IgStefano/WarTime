@@ -29,4 +29,13 @@ final class CountryTest extends TestCase
         $this->assertNotEquals($oldLeader->getName(), $this->mockCountry->getPoliticalLeader()->getName());
         $this->assertEquals("Leader test name", $this->mockCountry->getPoliticalLeader()->getName());
     }
+
+    public function testCountryCoup(): void
+    {
+        $oldLeader = $this->mockCountry->getPoliticalLeader();
+        $newLeader = new LeaderFactory();
+        $this->mockCountry->coup($newLeader, 'Despot');
+        $this->assertNotEquals($oldLeader->getName(), $this->mockCountry->getPoliticalLeader()->getName());
+        $this->assertEquals("Leader test name", $this->mockCountry->getPoliticalLeader()->getName());
+    }
 }
