@@ -25,6 +25,7 @@ final class RelationGraphTest extends TestCase
         $this->assertEquals($source->relationGraph->findRelation($target, $source), null);
         $source->relationGraph->alterRelation($source, 'at_war', $target);
         $this->assertEquals($source->relationGraph->findRelation($target, $source), 'at_war');
+        $this->assertEquals($target->relationGraph->findRelation($source, $target), 'at_war');
     }
 
     public function testGetRelations(): void
