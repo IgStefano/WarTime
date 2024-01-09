@@ -27,12 +27,12 @@ class RelationGraph
     {
         $this->validateStatus($status);
 
-        if (!isset($this->graph[$source])) {
-            $this->graph[$source] = [];
+        if (!isset($this->graph[$source->getId()])) {
+            $this->graph[$source->getId()] = [];
         }
 
-        if (!isset($this->graph[$target])) {
-            $this->graph[$source] = [];
+        if (!isset($this->graph[$target->getId()])) {
+            $this->graph[$target->getId()] = [];
         }
 
         if ($target->getId() === $source->getId()) {
@@ -51,19 +51,19 @@ class RelationGraph
             'metadata' => $metadata
         ];
 
-        $this->graph[$source][] = $sourceEdge;
-        $this->graph[$target][] = $targetEdge;
+        $this->graph[$source->getId()][] = $sourceEdge;
+        $this->graph[$target->getId()][] = $targetEdge;
     }
 
     public function getRelations(Belligerent $belligerent): array
     {
-        return isset($this->graph[$belligerent]) ?: [];
+        return isset($this->graph[$belligerent->getId()]) ? $this->graph[$belligerent->getId()] : [];
     }
 
-    public function findRelation(Belligerent $source, Belligerent $target)
+    public function findRelation(Belligerent $source, Belligerent $target): string | null
     {
-        if (isset($this->graph[$source])) {
-            foreach ($this->graph[$source] as $edge) {
+        if (isset($this->graph[$source->getId()])) {
+            foreach ($this->graph[$source->getId()] as $edge) {
                 if ($edge['belligerent']->getId() === $target->getId()) {
                     return $edge['status'];
                 }
