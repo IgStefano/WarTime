@@ -6,6 +6,7 @@ namespace App\Domain\Entities;
 
 use App\Domain\Entities\Interfaces\BelligerentInterface;
 use App\Domain\Entities\Leader;
+use App\Domain\Entities\Services\Relation;
 use App\Domain\Entities\Traits\HasDescription;
 use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
@@ -84,6 +85,24 @@ abstract class Belligerent implements BelligerentInterface
     public function getRelations(): array
     {
         return $this->relations;
+    }
+
+    public function findRelation(Belligerent $belligerent): array | null
+    {
+        $relation = null;
+
+        foreach ($this->relations as $relation) {
+            if ($relation->getRelation()[0] === $belligerent->getName()) {
+                return $relation->getRelation();
+            }
+        }
+
+        return $relation;
+    }
+
+    public function addRelation(string $status, Belligerent $belligerent): void
+    {
+        array_push($this->relations, new Relation($status, $belligerent));
     }
 
     public function __construct(array $militaryLeaders, array $relations, int $id, string $name, string $description, ?Leader $politicalLeader = null)
