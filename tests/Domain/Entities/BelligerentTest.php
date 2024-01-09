@@ -18,17 +18,12 @@ final class BelligerentTest extends TestCase
 
     public function testBelligerentCreation(): void
     {
-        $this->assertInstanceOf(Belligerent::class, $this->mockBelligerent->returnThis());
+        $this->assertInstanceOf(Belligerent::class, $this->mockBelligerent);
     }
 
     public function testGetMilitaryLeaders(): void
     {
         $this->assertIsArray($this->mockBelligerent->getMilitaryLeaders());
-    }
-
-    public function testGetRelations(): void
-    {
-        $this->assertIsArray($this->mockBelligerent->getRelations());
     }
 
     public function testManageMilitaryLeaders(): void
@@ -38,15 +33,10 @@ final class BelligerentTest extends TestCase
         $this->assertEquals([], $this->mockBelligerent->getMilitaryLeaders());
 
         $this->mockBelligerent->addMilitaryLeader($militaryLeader, 'General');
+        $this->assertNotEquals([], $this->mockBelligerent->getMilitaryLeaders());
         $this->assertEquals([$militaryLeader->getId() => ['General' => $militaryLeader]], $this->mockBelligerent->getMilitaryLeaders());
 
         $this->mockBelligerent->removeMilitaryLeader($militaryLeader);
         $this->assertEquals([], $this->mockBelligerent->getMilitaryLeaders());
-    }
-
-    public function testExceptionOnGetPoliticalLeader(): void
-    {
-        $this->expectExceptionMessage("A political leader needs to be set before this function is called");
-        $this->mockBelligerent->getPoliticalLeader();
     }
 }

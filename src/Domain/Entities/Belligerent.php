@@ -6,7 +6,7 @@ namespace App\Domain\Entities;
 
 use App\Domain\Entities\Interfaces\BelligerentInterface;
 use App\Domain\Entities\Leader;
-use App\Domain\Entities\Services\Relation;
+use App\Services\RelationGraph;
 use App\Domain\Entities\Traits\HasDescription;
 use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
@@ -21,9 +21,7 @@ abstract class Belligerent implements BelligerentInterface
     protected Leader | null $politicalLeader;
     /** @var Leader[] */
     protected array $militaryLeaders;
-
-    /** @var Relation[] */
-    protected array $relations;
+    public RelationGraph $relationGraph;
 
     public function getPoliticalLeader(): Leader
     {
@@ -81,37 +79,13 @@ abstract class Belligerent implements BelligerentInterface
         $militaryLeader->setRank($rank);
     }
 
-    /** @return Relation[] */
-    public function getRelations(): array
-    {
-        return $this->relations;
-    }
-
-    public function findRelation(Belligerent $belligerent): Relation | null
-    {
-        $relation = null;
-
-        foreach ($this->relations as $relation) {
-            if ($relation->getRelation()[0] === $belligerent->getName()) {
-                return $relation;
-            }
-        }
-
-        return $relation;
-    }
-
-    public function addRelation(string $status, Belligerent $belligerent): void
-    {
-        array_push($this->relations, new Relation($status, $belligerent));
-    }
-
-    public function __construct(array $militaryLeaders, array $relations, int $id, string $name, string $description, ?Leader $politicalLeader = null)
+    public function __construct(array $militaryLeaders, RelationGraph $relationGraph, int $id, string $name, string $description, ?Leader $politicalLeader = null)
     {
         $this->setId($id);
         $this->setName($name);
         $this->setDescription($description);
         $this->militaryLeaders = $militaryLeaders;
-        $this->relations = $relations;
+        $this->relationGraph = $relationGraph;
         $politicalLeader && $this->politicalLeader = $politicalLeader;
     }
 }

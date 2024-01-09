@@ -17,9 +17,4 @@ interface BelligerentInterface extends TemplateInterface
     public function addMilitaryLeader(Leader $militaryLeader, string $rank): void;
     public function removeMilitaryLeader(Leader $militaryLeader): void;
     public function changeMilitaryLeaderRank(Leader $militaryLeader, string $rank): void;
-
-    /** @return Relation[] */
-    public function getRelations(): array;
-    public function findRelation(Belligerent $belligerent): Relation | null;
-    public function addRelation(string $status, Belligerent $belligerent): void;
 }
