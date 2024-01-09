@@ -20,6 +20,6 @@ interface BelligerentInterface extends TemplateInterface
 
     /** @return Relation[] */
     public function getRelations(): array;
-    public function findRelation(Belligerent $belligerent): array | null;
+    public function findRelation(Belligerent $belligerent): Relation | null;
     public function addRelation(string $status, Belligerent $belligerent): void;
 }

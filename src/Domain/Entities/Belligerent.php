@@ -87,13 +87,13 @@ abstract class Belligerent implements BelligerentInterface
         return $this->relations;
     }
 
-    public function findRelation(Belligerent $belligerent): array | null
+    public function findRelation(Belligerent $belligerent): Relation | null
     {
         $relation = null;
 
         foreach ($this->relations as $relation) {
             if ($relation->getRelation()[0] === $belligerent->getName()) {
-                return $relation->getRelation();
+                return $relation;
             }
         }
 
