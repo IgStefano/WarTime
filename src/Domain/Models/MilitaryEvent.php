@@ -6,7 +6,7 @@ namespace App\Domain\Models;
 
 use App\Domain\Entities\Belligerent;
 use App\Domain\Entities\Event;
-use App\Domain\Models\Enums\MilitaryEvents;
+use App\Domain\Enums\MilitaryEvents;
 use DateTimeInterface;
 
 class MilitaryEvent extends Event

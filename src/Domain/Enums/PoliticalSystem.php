@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Models\Enums;
+namespace App\Domain\Enums;
 
-use App\Domain\Services\Validation;
+use App\Services\Validation;
 
 enum PoliticalSystem: string
 {

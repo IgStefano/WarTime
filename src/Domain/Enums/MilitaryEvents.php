@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Domain\Models\Enums;
+namespace App\Domain\Enums;
 
-use App\Domain\Services\Validation;
+use App\Domain\Entities\Belligerent;
+use App\Services\Validation;
 
 enum MilitaryEvents: string
 {
@@ -33,8 +34,17 @@ enum MilitaryEvents: string
         };
     }
 
-    private function declareWar()
+    /** 
+     * @param Belligerent[] $source 
+     * @param Belligerent[] $target
+     */
+    private function declareWar(array $source, array $target)
     {
+        foreach ($source as $source) {
+            foreach ($target as $target) {
+                $source->relationGraph->alterRelation(source: $source, status: 'at_war', target: $target);
+            }
+        }
     }
     private function bombing()
     {

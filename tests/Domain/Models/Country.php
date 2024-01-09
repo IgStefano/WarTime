@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Domain\Entities\Country;
+use App\Domain\Models\Country;
 use App\Tests\Helpers\Factories\Entities\LeaderFactory;
 use App\Tests\Helpers\Factories\Models\CountryFactory;
 use PHPUnit\Framework\TestCase;
@@ -18,7 +18,7 @@ final class CountryTest extends TestCase
 
     public function testCountryCreation(): void
     {
-        $this->assertInstanceOf(Country::class, $this->mockCountry->returnThis());
+        $this->assertInstanceOf(Country::class, $this->mockCountry);
     }
 
     public function testCountryHoldElections(): void

@@ -12,7 +12,7 @@ use App\Domain\Entities\Traits\HasId;
 use App\Domain\Entities\Traits\HasName;
 use App\Domain\Entities\Traits\IsMilitaryLeader;
 use App\Domain\Entities\Traits\IsPoliticalLeader;
-use App\Domain\Services\Validation;
+use App\Services\Validation;
 use Error;
 
 class Leader implements LeaderInterface
