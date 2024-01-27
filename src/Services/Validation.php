@@ -34,6 +34,6 @@ class Validation
             }
         }
 
-        throw new Exception("Invalid " . $type . "used. " . ucfirst($type) . " must be either 'none', 'at_war', 'alliance' or 'non-aggression', " . $receivedChoice . "received.");
+        throw new Exception("Invalid " . $type . "used. " . ucfirst($type) . " must be either " . $expectedChoices . ' ' . $receivedChoice . "received.");
     }
 }
