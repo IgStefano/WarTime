@@ -34,6 +34,13 @@ class Validation
             }
         }
 
-        throw new Exception("Invalid " . $type . "used. " . ucfirst($type) . " must be either " . $expectedChoices . ' ' . $receivedChoice . "received.");
+        throw new Exception("Invalid {$type} used. " . ucfirst($type) . " must be either {$expectedChoices}. {$receivedChoice} received.");
+    }
+
+    public function EventsValidation(string $expectedType, string $receivedType, string $actionAttempted, string $name)
+    {
+        if ($expectedType !== $receivedType) {
+            throw new Exception("Can only {$actionAttempted} if {$name} is of type {$expectedType}, {$receivedType} received.");
+        }
     }
 }

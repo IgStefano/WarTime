@@ -8,6 +8,7 @@ use App\Domain\Entities\Belligerent;
 use App\Domain\Entities\Event;
 use App\Domain\Enums\PoliticalEvents;
 use App\Domain\Models\Interfaces\PoliticalEventInterface;
+use App\Services\Validation;
 use DateTimeInterface;
 use Exception;
 
@@ -24,19 +25,18 @@ class PoliticalEvent extends Event implements PoliticalEventInterface
         }
     }
 
-    public function internalAffairs(Country $country, string $type): void
+    public function internalAffairs(Country $country, string $affairType): void
     {
+        (new Validation())->EventsValidation(PoliticalEvents::InternalAffairs->name, $this->type, 'internal affairs', 'Political Event');
     }
 
-    public function externalAffairs(Belligerent $source, Belligerent $target): void
+    public function externalAffairs(Belligerent $source, Belligerent $target, string $affairType): void
     {
+        (new Validation())->EventsValidation(PoliticalEvents::ExternalAffairs->name, $this->type, 'external affairs', 'Political Event');
     }
 
-    public function surrender(Country $country): void
+    public function resistance(Faction $faction): void
     {
-    }
-
-    public function resistance(Belligerent $faction): void
-    {
+        (new Validation())->EventsValidation(PoliticalEvents::Resistance->name, $this->type, 'resistance', 'Political Event');
     }
 }

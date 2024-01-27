@@ -8,6 +8,7 @@ use App\Domain\Entities\Belligerent;
 use App\Domain\Entities\Event;
 use App\Domain\Enums\MilitaryEvents;
 use App\Domain\Models\Interfaces\MilitaryEventInterface;
+use App\Services\Validation;
 use DateTimeInterface;
 use Exception;
 
@@ -30,6 +31,8 @@ class MilitaryEvent extends Event implements MilitaryEventInterface
      */
     public function declareWar(array $source, array $target): void
     {
+        (new Validation())->EventsValidation(MilitaryEvents::DeclareWar->name, $this->type, 'declare war', 'Military Event');
+
         foreach ($source as $source) {
             foreach ($target as $target) {
                 if ($source->getId() === $target->getId()) {
@@ -41,18 +44,24 @@ class MilitaryEvent extends Event implements MilitaryEventInterface
     }
     public function annex(Country $source, Country $target): void
     {
+        (new Validation())->EventsValidation(MilitaryEvents::Annex->name, $this->type, 'annex', 'Military Event');
+
         $target->setStatus('inactive');
         $source->addControlledCountry($target->getId());
     }
     public function occupy(Country $source, Country $target): void
     {
+        (new Validation())->EventsValidation(MilitaryEvents::Occupy->name, $this->type, 'occupy', 'Military Event');
+
         $target->setStatus('occupied');
         $source->addControlledCountry($target->getId());
     }
     public function resistance(Faction $faction): void
     {
+        (new Validation())->EventsValidation(MilitaryEvents::Resistance->name, $this->type, 'resistance', 'Military Event');
     }
     public function battle()
     {
+        (new Validation())->EventsValidation(MilitaryEvents::Battle->name, $this->type, 'battle', 'Military Event');
     }
 }

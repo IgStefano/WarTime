@@ -10,7 +10,6 @@ enum PoliticalEvents: string
 {
     case InternalAffairs = 'internal_affairs';
     case ExternalAffairs = 'external_affairs';
-    case Surrender = 'surrender';
     case Resistance = 'resistance';
 
     public function validatePoliticalEvents(string $type)
@@ -24,7 +23,6 @@ enum PoliticalEvents: string
             PoliticalEvents::InternalAffairs => true,
             PoliticalEvents::ExternalAffairs => true,
             PoliticalEvents::Resistance => true,
-            PoliticalEvents::Surrender => true,
             default => Validation::getInstance()->validationError(type: 'political event', expectedChoices: $options, receivedChoice: $type)
         };
     }

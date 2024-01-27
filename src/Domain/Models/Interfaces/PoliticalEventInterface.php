@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\Domain\Models\Interfaces;
 
-use App\Domain\Entities\Belligerent;
 use App\Domain\Entities\Interfaces\EventInterface;
 use App\Domain\Models\Country;
+use App\Domain\Models\Faction;
 
 interface PoliticalEventInterface extends EventInterface
 {
-    public function internalAffairs(Country $country, string $type): void;
-    public function externalAffairs(Belligerent $source, Belligerent $target): void;
-    public function surrender(Country $country): void;
-    public function resistance(Belligerent $faction): void;
+    public function internalAffairs(Country $country, string $affairType): void;
+    public function externalAffairs(Country $source, Country $target, string $affairType): void; // start and end alliance or non-aggression pact, surrendering
+    public function resistance(Faction $faction): void;
 }
