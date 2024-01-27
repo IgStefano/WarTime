@@ -8,7 +8,6 @@ use App\Domain\Entities\Interfaces\BelligerentInterface;
 
 interface FactionInterface extends BelligerentInterface
 {
-    public function nonViolentResistance(): void;
-    public function uprising(): void;
-    public function guerrillaWarfare(): void;
+    public function activateFaction(): void;
+    public function deactivateFaction(): void;
 }
