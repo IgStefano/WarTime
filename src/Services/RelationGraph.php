@@ -72,4 +72,9 @@ class RelationGraph
 
         return null;
     }
+
+    public function getRelationGraph(): array
+    {
+        return $this->graph;
+    }
 }

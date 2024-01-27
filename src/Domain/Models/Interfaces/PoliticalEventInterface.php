@@ -11,8 +11,7 @@ use App\Domain\Models\Country;
 interface PoliticalEventInterface extends EventInterface
 {
     public function internalAffairs(Country $country, string $type): void;
-    public function startAlliance(Belligerent $source, Belligerent $target): void;
-    public function startNonAggressionPact(Belligerent $source, Belligerent $target): void;
+    public function externalAffairs(Belligerent $source, Belligerent $target): void;
     public function surrender(Country $country): void;
     public function resistance(Belligerent $faction): void;
 }

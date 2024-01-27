@@ -9,6 +9,7 @@ use App\Domain\Entities\Event;
 use App\Domain\Enums\MilitaryEvents;
 use App\Domain\Models\Interfaces\MilitaryEventInterface;
 use DateTimeInterface;
+use Exception;
 
 class MilitaryEvent extends Event implements MilitaryEventInterface
 {
@@ -31,6 +32,9 @@ class MilitaryEvent extends Event implements MilitaryEventInterface
     {
         foreach ($source as $source) {
             foreach ($target as $target) {
+                if ($source->getId() === $target->getId()) {
+                    throw new Exception("Country " . $source->getName() . " cannot declare war against self.");
+                }
                 $source->relationGraph->alterRelation(source: $source, status: 'at_war', target: $target);
             }
         }
