@@ -83,7 +83,7 @@ class Country extends Belligerent implements CountryInterface
         }
 
         if ($this->getStatus() === 'inactive') {
-            throw new Exception("Inactive countries cannot have coup d'états.");
+            throw new Exception("Inactive countries cannot have a coup d'état.");
         }
 
         $this->setPoliticalLeader($politicalLeader);
